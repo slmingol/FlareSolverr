@@ -1,8 +1,12 @@
 # Fork-only build. Lives on the `fork-build` branch. Never merge to master.
+# Runs on every push to fork-build, and by hand. To rebuild from upstream: merge master into fork-build and push.
 # Builds the checked-out ref for linux/amd64 and pushes to this fork's ghcr.io package.
 name: Fork build
 
 on:
+  push:
+    branches:
+      - fork-build
   workflow_dispatch:
     inputs:
       ref:
@@ -20,7 +24,7 @@ jobs:
       - name: Checkout ref
         uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ inputs.ref || github.ref }}
 
       - name: Set image name
         run: |
